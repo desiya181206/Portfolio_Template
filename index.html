@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Personal portfolio — projects, experience, and contact." />
+  <title>Portfolio</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="assets/css/style.css" />
+
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (!t) t = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body class="is-loading">
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+  <div class="bg-aurora" aria-hidden="true"></div>
+  <div class="cursor-glow" id="cursor-glow" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <nav class="nav container">
+      <a href="#top" class="brand">
+        <span class="brand-mark" id="brand-mark">YN</span>
+        <span class="brand-name" id="brand-name">Portfolio</span>
+      </a>
+
+      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+
+      <div class="nav-menu" id="nav-menu">
+        <ul class="nav-links">
+          <li><a href="#about">About</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+
+        <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero container">
+      <div class="hero-badge reveal"><span class="dot"></span><span id="hero-badge-text">Available for work</span></div>
+
+      <h1 class="hero-title reveal">
+        <span class="hero-greeting" id="hero-greeting">Hi, I'm</span>
+        <span class="gradient-text hero-name" id="hero-name">Your Name</span>
+      </h1>
+
+      <p class="hero-role reveal">
+        <span id="hero-role-text" aria-live="polite"></span><span class="caret" aria-hidden="true"></span>
+      </p>
+      <p class="hero-tagline reveal" id="hero-tagline"></p>
+
+      <div class="hero-actions reveal">
+        <a class="btn btn-primary magnetic" href="#projects">View projects</a>
+        <a class="btn btn-ghost magnetic" id="hero-email-btn" href="#">Get in touch</a>
+      </div>
+
+      <div class="hero-stats reveal" id="hero-stats"></div>
+    </section>
+
+    <section id="about" class="section container">
+      <div class="section-head reveal">
+        <span class="kicker">01 — About</span>
+        <h2>A little about me</h2>
+      </div>
+      <div class="about-grid">
+        <div class="about-text reveal" id="about-text"></div>
+        <div class="avatar-orbit reveal">
+          <img class="avatar" id="avatar" src="" alt="Profile photo" />
+        </div>
+      </div>
+      <div class="skills reveal" id="skills"></div>
+    </section>
+
+    <section id="projects" class="section container">
+      <div class="section-head reveal">
+        <span class="kicker">02 — Projects</span>
+        <h2>Selected work</h2>
+      </div>
+      <div class="project-grid" id="project-grid" data-stagger></div>
+    </section>
+
+    <section id="experience" class="section container">
+      <div class="section-head reveal">
+        <span class="kicker">03 — Experience</span>
+        <h2>Where I've worked</h2>
+      </div>
+      <div class="timeline" id="timeline" data-stagger></div>
+    </section>
+
+    <section id="contact" class="section container">
+      <div class="contact-card reveal">
+        <h2>Let's build something.</h2>
+        <p>I'm open to new opportunities and collaborations. The fastest way to reach me is by email.</p>
+        <a class="btn btn-primary magnetic" id="contact-email-btn" href="#">Email me</a>
+        <div class="contact-socials" id="contact-socials"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer container">
+    <span>© <span id="year"></span> <span id="footer-name"></span></span>
+    <span>Built with HTML, CSS &amp; JS · Deployed via GitHub Actions</span>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

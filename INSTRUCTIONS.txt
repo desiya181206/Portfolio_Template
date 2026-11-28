@@ -1,0 +1,106 @@
+========================================
+  PORTFOLIO PROJECT — INSTRUCTIONS
+========================================
+
+WHAT THIS IS
+------------
+A modern, responsive portfolio built with plain HTML, CSS,
+and JavaScript. It deploys automatically to GitHub Pages via
+GitHub Actions. No framework, no build step, no local server.
+
+HOW TO SWAP THE TEMPLATE
+-------------------------
+Every part of the design can be replaced independently:
+
+  • index.html              → replace the page structure
+  • assets/css/style.css    → replace the design system
+  • assets/js/main.js       → replace the behaviour
+  • data/content.json       → replace all text/content
+
+The CI/CD pipeline does not care what the files contain — it
+uploads whatever sits in the repository root and deploys it.
+You can even delete this folder and paste an entirely
+different static site here. The pipeline will still work.
+
+HOW TO PERSONALISE CONTENT (NO CODE)
+-------------------------------------
+Open data/content.json and edit:
+
+  - name, initials, role, greeting, tagline, badge
+  - avatar (path to your photo)
+  - about (array of paragraphs)
+  - skills (grouped lists of technologies)
+  - projects (title, description, tags, link)
+  - experience (role, company, period, description)
+  - contact (email, github, linkedin, twitter)
+
+Save, commit, push. The site updates automatically.
+
+HOW TO CHANGE THE PROFILE PHOTO
+-------------------------------
+Replace assets/images/profile.jpg (keep the same name), or
+update the "avatar" field in data/content.json.
+
+HOW TO CHANGE THE LOOK
+----------------------
+Theming lives at the top of assets/css/style.css in two
+blocks: [data-theme="dark"] and [data-theme="light"].
+Change the CSS variables (--accent, --accent-2, --bg, --text,
+--radius, fonts) to rebrand the whole site instantly.
+
+The visitor's theme choice is saved in localStorage and, on
+first visit, follows their OS preference.
+
+HOW TO DEPLOY (CI/CD SETUP)
+----------------------------
+1. Create a new GitHub repository.
+2. Upload this folder's contents to the repository root.
+3. In GitHub: Settings → Pages → Source → GitHub Actions.
+4. Push any change to the "main" branch.
+5. GitHub Actions runs .github/workflows/deploy.yml.
+6. Site goes live at:
+   https://<username>.github.io/<repo-name>/
+   (Name the repo <username>.github.io to serve from the root.)
+
+OPTIONAL: DEPLOY TO VERCEL INSTEAD
+-----------------------------------
+Replace .github/workflows/deploy.yml with a Vercel workflow.
+Create a Vercel token and add it as the GitHub secret
+VERCEL_TOKEN. See the Vercel CLI docs for exact commands.
+
+HOW TO TEST LOCALLY
+--------------------
+Just open index.html in a modern browser. Note: because the
+content is fetched from data/content.json, some browsers
+block fetch() on the file:// protocol. If content doesn't
+appear, run a tiny local server, e.g.:
+
+  python3 -m http.server 8000
+
+then visit http://localhost:8000
+
+TROUBLESHOOTING
+----------------
+- 404 after deploy → confirm Settings → Pages = GitHub Actions.
+- Workflow fails     → check the Actions tab for the error log.
+- Content not showing→ hard-refresh (Ctrl+Shift+R); if still
+                       blank, check the browser console for a
+                       fetch error (see local-testing note).
+- Theme flashes      → ensure the inline <script> in <head>
+                       is present (it sets theme before paint).
+
+========================================
+
+ANIMATIONS — WHAT'S INCLUDED AND HOW TO TUNE
+---------------------------------------------
+- Typewriter role:   edit "roles" in data/content.json (array).
+                     If omitted, "role" is used as a single string.
+- Hero stats:        edit "stats" in data/content.json
+                     (value, suffix, label). Numbers count up on scroll.
+- Scroll progress bar, cursor spotlight, card tilt, magnetic buttons,
+  stagger reveals, and the drawing timeline are all wired in main.js.
+  To disable any of them, delete the matching block in main.js
+  (they are clearly commented).
+- Background aurora:  tweak --glow-a / --glow-b in style.css.
+- All animations automatically respect the user's
+  "prefers-reduced-motion" setting.

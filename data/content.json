@@ -1,0 +1,65 @@
+{
+  "name": "Your Name",
+  "initials": "YN",
+  "role": "Full-Stack Software Engineer",
+  "roles": ["Full-Stack Engineer", "UI Craftsman", "Problem Solver"],
+  "greeting": "Hi, I'm",
+  "tagline": "I design and build reliable, human-friendly web applications — from the database to the pixel.",
+  "badge": "Available for new opportunities",
+  "avatar": "assets/images/profile.jpg",
+  "stats": [
+    { "value": 0, "suffix": "+", "label": "Years experience" },
+    { "value": 0, "suffix": "+", "label": "Projects shipped" },
+    { "value": 0, "suffix": "", "label": "Open-source repos" }
+  ],
+  "about": [
+    "I'm a software engineer focused on building clean, performant web applications. I care about the details — accessibility, load times, and interfaces that feel effortless.",
+    "Over the past few years I've shipped products across the stack, collaborated with designers, and automated the boring parts so the team can focus on what matters."
+  ],
+  "skills": {
+    "Languages": ["TypeScript", "JavaScript", "Python", "SQL"],
+    "Frontend": ["React", "Next.js", "HTML/CSS", "Tailwind"],
+    "Backend": ["Node.js", "PostgreSQL", "REST APIs", "Docker"],
+    "Tooling": ["Git", "GitHub Actions", "Vercel", "Figma"]
+  },
+  "projects": [
+    {
+      "title": "Project Atlas",
+      "description": "A full-stack dashboard for tracking team metrics, with real-time updates and role-based access.",
+      "tags": ["React", "Node.js", "PostgreSQL"],
+      "link": "https://github.com/yourusername/project-atlas"
+    },
+    {
+      "title": "Snippet Vault",
+      "description": "A lightweight code-snippet manager with fuzzy search, tags, and one-click copy.",
+      "tags": ["TypeScript", "IndexedDB", "Vite"],
+      "link": "https://github.com/yourusername/snippet-vault"
+    },
+    {
+      "title": "Deploy Bot",
+      "description": "A GitHub Action that automates preview deployments and posts status comments on pull requests.",
+      "tags": ["GitHub Actions", "Shell", "CI/CD"],
+      "link": "https://github.com/yourusername/deploy-bot"
+    }
+  ],
+  "experience": [
+    {
+      "role": "Software Engineer",
+      "company": "Company Name",
+      "period": "2023 — Present",
+      "description": "Built and maintained customer-facing features in React and Node.js, improved page load performance by 40%, and helped migrate the deploy pipeline to GitHub Actions."
+    },
+    {
+      "role": "Frontend Developer",
+      "company": "Previous Company",
+      "period": "2021 — 2023",
+      "description": "Delivered a design-system overhaul used across 12 products, and partnered with design to ship an accessible component library."
+    }
+  ],
+  "contact": {
+    "email": "you@example.com",
+    "github": "https://github.com/yourusername",
+    "linkedin": "https://linkedin.com/in/yourusername",
+    "twitter": "https://x.com/yourusername"
+  }
+}
